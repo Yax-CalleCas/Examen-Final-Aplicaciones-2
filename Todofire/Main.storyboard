@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-controller">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Navigation Controller-->
+        <scene sceneID="scene-nav">
+            <objects>
+                <navigationController id="nav-controller" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-bar">
+                        <rect key="frame" x="0.0" y="59.0" width="393" height="44.0"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="login-controller" kind="relationship" relationship="rootViewController" id="segue-nav-login"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-responder-nav" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-650" y="0.0"/>
+        </scene>
+        <!--Login-->
+        <scene sceneID="scene-login">
+            <objects>
+                <viewController storyboardIdentifier="LoginViewController" id="login-controller" customClass="LoginViewController" customModule="Todofire" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="login-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="login-stack">
+                                <rect key="frame" x="24" y="120" width="345" height="400"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Todofire" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-title">
+                                        <rect key="frame" x="0.0" y="0.0" width="345" height="41"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Inicia sesión con tu correo" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="login-subtitle">
+                                        <rect key="frame" x="0.0" y="57" width="345" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Correo electrónico" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-correo">
+                                        <rect key="frame" x="0.0" y="91" width="345" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="emailAddress" textContentType="emailAddress" autocapitalizationType="none" autocorrectionType="no"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Contraseña" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="login-password">
+                                        <rect key="frame" x="0.0" y="141" width="345" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" textContentType="password" secureTextEntry="YES"/>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="login-button">
+                                        <rect key="frame" x="0.0" y="191" width="345" height="48"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="48" id="login-button-height"/>
+                                        </constraints>
+                                        <state key="normal" title="Ingresar"/>
+                                        <connections>
+                                            <action selector="ingresarTapped:" destination="login-controller" eventType="touchUpInside" id="action-login"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="login-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="login-stack" firstAttribute="top" secondItem="login-safe-area" secondAttribute="top" constant="96" id="login-stack-top"/>
+                            <constraint firstItem="login-stack" firstAttribute="leading" secondItem="login-safe-area" secondAttribute="leading" constant="24" id="login-stack-leading"/>
+                            <constraint firstItem="login-safe-area" firstAttribute="trailing" secondItem="login-stack" secondAttribute="trailing" constant="24" id="login-stack-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Login" id="login-nav-item"/>
+                    <connections>
+                        <outlet property="btnIngresar" destination="login-button" id="outlet-login-button"/>
+                        <outlet property="txtCorreo" destination="login-correo" id="outlet-login-correo"/>
+                        <outlet property="txtPassword" destination="login-password" id="outlet-login-password"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-responder-login" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </scene>
+        <!--Home-->
+        <scene sceneID="scene-home">
+            <objects>
+                <viewController storyboardIdentifier="HomeViewController" id="home-controller" customClass="HomeViewController" customModule="Todofire" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="home-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="home-stack">
+                                <rect key="frame" x="24" y="83" width="345" height="500"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Home" textAlignment="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="home-title">
+                                        <rect key="frame" x="0.0" y="0.0" width="345" height="41"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="34"/>
+                                        <color key="textColor" systemColor="labelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Datos del usuario en Cloud Firestore" textAlignment="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="home-subtitle">
+                                        <rect key="frame" x="0.0" y="53" width="345" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Dirección" textAlignment="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="home-label-direccion">
+                                        <rect key="frame" x="0.0" y="83" width="345" height="15"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ingrese su dirección" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="home-direccion">
+                                        <rect key="frame" x="0.0" y="110" width="345" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" textContentType="fullStreetAddress"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teléfono" textAlignment="left" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="home-label-telefono">
+                                        <rect key="frame" x="0.0" y="156" width="345" height="15"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                        <color key="textColor" systemColor="secondaryLabelColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ingrese su teléfono" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="home-telefono">
+                                        <rect key="frame" x="0.0" y="183" width="345" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <textInputTraits key="textInputTraits" keyboardType="phonePad" textContentType="telephoneNumber"/>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="home-button-guardar">
+                                        <rect key="frame" x="0.0" y="229" width="345" height="48"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="48" id="home-guardar-height"/>
+                                        </constraints>
+                                        <state key="normal" title="Guardar"/>
+                                        <connections>
+                                            <action selector="guardarTapped:" destination="home-controller" eventType="touchUpInside" id="action-guardar"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="home-button-eliminar">
+                                        <rect key="frame" x="0.0" y="289" width="345" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="home-eliminar-height"/>
+                                        </constraints>
+                                        <state key="normal" title="Eliminar"/>
+                                        <connections>
+                                            <action selector="eliminarTapped:" destination="home-controller" eventType="touchUpInside" id="action-eliminar"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="home-button-lista">
+                                        <rect key="frame" x="0.0" y="345" width="345" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="home-lista-height"/>
+                                        </constraints>
+                                        <state key="normal" title="Lista"/>
+                                        <connections>
+                                            <action selector="listaTapped:" destination="home-controller" eventType="touchUpInside" id="action-lista"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="home-button-salir">
+                                        <rect key="frame" x="0.0" y="401" width="345" height="44"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="44" id="home-salir-height"/>
+                                        </constraints>
+                                        <state key="normal" title="Cerrar sesión"/>
+                                        <connections>
+                                            <action selector="cerrarSesionTapped:" destination="home-controller" eventType="touchUpInside" id="action-salir"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="home-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="home-stack" firstAttribute="top" secondItem="home-safe-area" secondAttribute="top" constant="24" id="home-stack-top"/>
+                            <constraint firstItem="home-stack" firstAttribute="leading" secondItem="home-safe-area" secondAttribute="leading" constant="24" id="home-stack-leading"/>
+                            <constraint firstItem="home-safe-area" firstAttribute="trailing" secondItem="home-stack" secondAttribute="trailing" constant="24" id="home-stack-trailing"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Home" id="home-nav-item"/>
+                    <connections>
+                        <outlet property="btnCerrarSesion" destination="home-button-salir" id="outlet-home-salir"/>
+                        <outlet property="btnEliminar" destination="home-button-eliminar" id="outlet-home-eliminar"/>
+                        <outlet property="btnGuardar" destination="home-button-guardar" id="outlet-home-guardar"/>
+                        <outlet property="btnLista" destination="home-button-lista" id="outlet-home-lista"/>
+                        <outlet property="txtDireccion" destination="home-direccion" id="outlet-home-direccion"/>
+                        <outlet property="txtTelefono" destination="home-telefono" id="outlet-home-telefono"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-responder-home" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="650" y="0.0"/>
+        </scene>
+        <!--Lista-->
+        <scene sceneID="scene-lista">
+            <objects>
+                <viewController storyboardIdentifier="ListaViewController" id="lista-controller" customClass="ListaViewController" customModule="Todofire" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="lista-view">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="150" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="lista-table">
+                                <rect key="frame" x="0.0" y="59" width="393" height="759"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="lista-controller" id="outlet-table-datasource"/>
+                                    <outlet property="delegate" destination="lista-controller" id="outlet-table-delegate"/>
+                                </connections>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="MyTableViewCell" rowHeight="150" id="lista-cell" customClass="MyTableViewCell" customModule="Todofire" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="150"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="lista-cell" id="lista-cell-content">
+                                            <rect key="frame" x="0.0" y="0.0" width="393" height="150"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="cell-image">
+                                                    <rect key="frame" x="16" y="20" width="110" height="110"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="110" id="cell-image-width"/>
+                                                        <constraint firstAttribute="height" constant="110" id="cell-image-height"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nombre" textAlignment="left" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cell-label">
+                                                    <rect key="frame" x="142" y="65" width="235" height="20"/>
+                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
+                                                    <color key="textColor" systemColor="labelColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="cell-image" firstAttribute="leading" secondItem="lista-cell-content" secondAttribute="leading" constant="16" id="cell-image-leading"/>
+                                                <constraint firstItem="cell-image" firstAttribute="centerY" secondItem="lista-cell-content" secondAttribute="centerY" id="cell-image-centery"/>
+                                                <constraint firstItem="cell-label" firstAttribute="leading" secondItem="cell-image" secondAttribute="trailing" constant="16" id="cell-label-leading"/>
+                                                <constraint firstAttribute="trailing" secondItem="cell-label" secondAttribute="trailing" constant="16" id="cell-label-trailing"/>
+                                                <constraint firstItem="cell-label" firstAttribute="centerY" secondItem="lista-cell-content" secondAttribute="centerY" id="cell-label-centery"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="myImage" destination="cell-image" id="outlet-cell-image"/>
+                                            <outlet property="myLabel" destination="cell-label" id="outlet-cell-label"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="lista-safe-area"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="lista-table" firstAttribute="top" secondItem="lista-safe-area" secondAttribute="top" id="lista-table-top"/>
+                            <constraint firstItem="lista-table" firstAttribute="leading" secondItem="lista-safe-area" secondAttribute="leading" id="lista-table-leading"/>
+                            <constraint firstItem="lista-safe-area" firstAttribute="trailing" secondItem="lista-table" secondAttribute="trailing" id="lista-table-trailing"/>
+                            <constraint firstItem="lista-safe-area" firstAttribute="bottom" secondItem="lista-table" secondAttribute="bottom" id="lista-table-bottom"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Lista" id="lista-nav-item"/>
+                    <connections>
+                        <outlet property="tableView" destination="lista-table" id="outlet-lista-table"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="first-responder-lista" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1300" y="0.0"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411764705882" green="0.23529411764705882" blue="0.2627450980392157" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
