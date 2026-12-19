@@ -1,10 +1,3 @@
-//
-//  AppDelegate.swift
-//  Todofire
-//
-//  Examen Final - Desarrollo de Aplicaciones Móviles II
-//
-
 import UIKit
 import FirebaseCore
 
@@ -15,12 +8,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        // Arranque de Firebase antes de return true.
         FirebaseApp.configure()
         return true
     }
-
-    // MARK: - UISceneSession Lifecycle
 
     func application(
         _ application: UIApplication,

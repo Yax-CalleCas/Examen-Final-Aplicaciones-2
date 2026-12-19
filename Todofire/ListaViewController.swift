@@ -1,15 +1,7 @@
-//
-//  ListaViewController.swift
-//  Todofire
-//
-//  Pregunta 5: lista con Alamofire y fotos https con AlamofireImage.
-//
-
 import UIKit
 import Alamofire
 import AlamofireImage
 
-/// Ítem de la lista. La URL de la foto se decodifica desde la clave "image".
 private struct Item: Decodable {
     let name: String
     let image: String
@@ -17,28 +9,17 @@ private struct Item: Decodable {
 
 final class ListaViewController: UIViewController {
 
-    // MARK: - Outlets
-
     @IBOutlet weak var tableView: UITableView!
 
-    // MARK: - Propiedades
-
-    /// Mock propio de respaldo (mínimo 3 ítems con nombre y URL https).
     private let mockItems: [Item] = [
-        Item(name: "Laptop", image: "https://promart.vteximg.com.br/arquivos/ids/10807858/imageUrl_1.jpg?v=639159481325400000"),
-        Item(name: "Smartphone", image: "https://picsum.photos/id/160/600/400"),
-        Item(name: "Memoria Ram", image: "https://http2.mlstatic.com/D_NQ_NP_2X_977464-MPE117773065907_092026-F.webp"),
-        Item(name: "Audífonos", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl8PONZn39DGICDBMwj8koNd859eaAjM46dHobRfZa0wKzS8biohJMpsCQ&s=10")
+        Item(name: "Laptop", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO88yac0OZRaMOxX7Y4kVVqPLowzU3SlfDfDAiz-ww6Q&s=10"),
+        Item(name: "Smartphone", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgrxxuP7Auemt5NmpEsqLic4UJrcn9D_XRK9WjGfpHyQ&s=10"),
+        Item(name: "Cargador iphone", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtfc_c-jS3uOqBxF_U3QnyZXSmdphNXqLQjxqa7up6LA&s=10"),
+        Item(name: "Audífonos", image: "https://www.jbl.com.pe/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw15a047b5/01.LS_JBL_Tune_680NC_Product_Image_Hero_Blue.png?sw=535&sh=535")
     ]
 
-    /// Mock propio publicado en https que devuelve un arreglo con las claves
-    /// "name" e "image" (mínimo 3 ítems). El mock local de respaldo mantiene
-    /// la pantalla funcional si no hay conexión.
-    private let mockURL = "https://files.catbox.moe/3xx6dw.json"
-
+    private let mockURL = "https://files.catbox.moe/qx1ev0.json"
     private var items: [Item] = []
-
-    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -48,32 +29,41 @@ final class ListaViewController: UIViewController {
         tableView.delegate = self
         tableView.rowHeight = 150
 
-        // Se muestra de inmediato el mock propio y luego se intenta actualizar
-        // con la petición AF.request al mock https.
         items = mockItems
         tableView.reloadData()
 
         cargarLista()
     }
 
-    // MARK: - Alamofire
-
     private func cargarLista() {
-        // La petición de la lista se realiza con AF.request.
-        AF.request(mockURL)
+        guard let url = URL(string: mockURL) else { return }
+
+        // Evita usar una copia cacheada del JSON.
+        var request = URLRequest(
+            url: url,
+            cachePolicy: .reloadIgnoringLocalCacheData,
+            timeoutInterval: 30
+        )
+        request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+
+        AF.request(request)
             .validate()
             .responseDecodable(of: [Item].self) { [weak self] response in
                 guard let self = self else { return }
 
-                if case .success(let itemsRemotos) = response.result, !itemsRemotos.isEmpty {
+                switch response.result {
+                case .success(let itemsRemotos) where !itemsRemotos.isEmpty:
                     self.items = itemsRemotos
+                    ImageDownloader.default.imageCache?.removeAllImages()
                     self.tableView.reloadData()
+                case .success:
+                    print("Lista remota vacía; se mantiene el mock local.")
+                case .failure(let error):
+                    print("No se pudo cargar la lista remota: \(error.localizedDescription)")
                 }
             }
     }
 }
-
-// MARK: - UITableViewDataSource / UITableViewDelegate
 
 extension ListaViewController: UITableViewDataSource, UITableViewDelegate {
 
@@ -92,14 +82,23 @@ extension ListaViewController: UITableViewDataSource, UITableViewDelegate {
         let item = items[indexPath.row]
         cell.myLabel.text = item.name
 
-        if let url = URL(string: item.image), url.scheme == "https" {
-            // La foto se carga con af.setImage(withURL:).
-            cell.myImage.af.setImage(
-                withURL: url,
-                placeholderImage: UIImage(systemName: "photo")
-            )
-        } else {
-            cell.myImage.image = UIImage(systemName: "photo")
+        // Cancela la descarga previa de la celda reciclada.
+        cell.myImage.af.cancelImageRequest()
+        cell.myImage.image = UIImage(systemName: "photo")
+
+        if let components = URLComponents(string: item.image), components.scheme == "https" {
+            if let url = components.url {
+                let imageRequest = URLRequest(
+                    url: url,
+                    cachePolicy: .useProtocolCachePolicy,
+                    timeoutInterval: 30
+                )
+                cell.myImage.af.setImage(
+                    withURLRequest: imageRequest,
+                    placeholderImage: UIImage(systemName: "photo"),
+                    imageTransition: .crossDissolve(0.2)
+                )
+            }
         }
 
         return cell
@@ -113,3 +112,4 @@ extension ListaViewController: UITableViewDataSource, UITableViewDelegate {
         tableView.deselectRow(at: indexPath, animated: true)
     }
 }
+

@@ -1,17 +1,8 @@
-//
-//  HomeViewController.swift
-//  Todofire
-//
-//  Preguntas 3 y 4: setData, getDocument, delete y cierre de sesión.
-//
-
 import UIKit
 import FirebaseAuth
 import FirebaseFirestore
 
 final class HomeViewController: UIViewController {
-
-    // MARK: - Outlets
 
     @IBOutlet weak var txtDireccion: UITextField!
     @IBOutlet weak var txtTelefono: UITextField!
@@ -20,11 +11,7 @@ final class HomeViewController: UIViewController {
     @IBOutlet weak var btnLista: UIButton!
     @IBOutlet weak var btnCerrarSesion: UIButton!
 
-    // MARK: - Propiedades
-
     private let db = Firestore.firestore()
-
-    // MARK: - Lifecycle
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,12 +42,9 @@ final class HomeViewController: UIViewController {
         recargar()
     }
 
-    // MARK: - Actions
-
     @IBAction func guardarTapped(_ sender: UIButton) {
         view.endEditing(true)
 
-        // Si no existe currentUser no se escribe en Firestore.
         guard let email = Auth.auth().currentUser?.email else {
             mostrarAlerta(
                 titulo: "Sesión no válida",
@@ -100,7 +84,6 @@ final class HomeViewController: UIViewController {
             return
         }
 
-        // Elimina el documento users/{email} y luego vuelve a consultar.
         db.collection("users").document(email).delete { [weak self] error in
             guard let self = self else { return }
 
@@ -116,7 +99,6 @@ final class HomeViewController: UIViewController {
     }
 
     @IBAction func listaTapped(_ sender: UIButton) {
-        // Navegación Home -> Lista por código, sin segue.
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
         guard let lista = storyboard.instantiateViewController(
             withIdentifier: "ListaViewController"
@@ -135,9 +117,6 @@ final class HomeViewController: UIViewController {
         }
     }
 
-    // MARK: - Firestore
-
-    /// Recupera users/{email} y completa Dirección y Teléfono.
     func recargar() {
         guard let email = Auth.auth().currentUser?.email else { return }
 
@@ -155,8 +134,6 @@ final class HomeViewController: UIViewController {
             self.txtTelefono.text = data["phone"] as? String ?? ""
         }
     }
-
-    // MARK: - Alerta
 
     private func mostrarAlerta(titulo: String, mensaje: String) {
         let alerta = UIAlertController(title: titulo, message: mensaje, preferredStyle: .alert)

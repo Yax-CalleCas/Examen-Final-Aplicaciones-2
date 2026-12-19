@@ -1,8 +1,3 @@
-//
-//  MyTableViewCell.swift
-//  Todofire
-//
-
 import UIKit
 import AlamofireImage
 
